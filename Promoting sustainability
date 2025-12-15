@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenFuture | Sustainability for Tomorrow</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #f4f9f4;
+      color: #2e3d2f;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: white;
+      padding: 2.5rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3rem;
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    nav {
+      background: #1e8449;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      padding: 3rem 1.5rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      color: #1e8449;
+    }
+
+    .impact {
+      background: #e9f7ef;
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .counter {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #27ae60;
+    }
+
+    button {
+      margin-top: 1rem;
+      padding: 0.7rem 1.2rem;
+      border: none;
+      background: #27ae60;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background: #1e8449;
+    }
+
+    footer {
+      background: #1e8449;
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>GreenFuture</h1>
+    <p>Building a sustainable world, one step at a time</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#actions">Actions</a>
+    <a href="#impact">Small game</a>
+    <a href="#pledge">Pledge</a>
+  </nav>
+
+  <section id="about">
+    <h2>Why Sustainability Matters</h2>
+    <p>
+      Sustainability is about meeting our present needs without compromising the ability
+      of future generations to meet theirs. From climate change to plastic pollution,
+      small actions can create massive impact when we work together.
+    </p>
+  </section>
+
+  <section id="actions">
+    <h2>What You Can Do</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Reduce Waste</h3>
+        <p>Use reusable products, recycle properly, and avoid single-use plastics.</p>
+      </div>
+      <div class="card">
+        <h3>Save Energy</h3>
+        <p>Turn off unused lights, use energy-efficient appliances, and support renewables.</p>
+      </div>
+      <div class="card">
+        <h3>Protect Nature</h3>
+        <p>Plant trees, protect wildlife, and support conservation initiatives.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="impact">
+    <div class="impact">
+      <h2>Our tree clicker game</h2>
+      <p>Just click on the button</p>
+      <div class="counter" id="treeCounter">0</div>
+      <button onclick="addTree()">Plant a Tree🌱</button>
+    </div>
+  </section>
+
+  <section id="pledge">
+    <h2>Take the Sustainability Pledge</h2>
+    <p>Commit to making eco-friendly choices in your daily life.</p>
+    <button onclick="pledge()">I Take the Pledge</button>
+    <p id="pledgeMessage"></p>
+  </section>
+
+  <script>
+    let trees = 0;
+
+    function addTree() {
+      trees++;
+      document.getElementById("treeCounter").textContent = trees;
+    }
+
+    function pledge() {
+      document.getElementById("pledgeMessage").textContent =
+        "Thank you for pledging to support a sustainable future!";
+    }
+
+    // Simple animation on load
+    window.onload = () => {
+      const cards = document.querySelectorAll('.card');
+      cards.forEach((card, index) => {
+        card.style.opacity = 0;
+        card.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+          card.style.transition = 'all 0.6s ease';
+          card.style.opacity = 1;
+          card.style.transform = 'translateY(0)';
+        }, index * 200);
+      });
+    };
+  </script>
+
+</body>
+</html>
